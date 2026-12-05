@@ -1,0 +1,67 @@
+/* STREET SCRAP — original 8-bit shell */
+:root { --accent: #e04040; --ink: #e8e8f0; --dim: #8b8b9a; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%;
+  background: radial-gradient(900px 500px at 50% -10%, #1a1a28, #08080c 70%);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100dvh; padding: 18px 12px 96px; gap: 10px;
+}
+.cab { width: min(94vw, 660px); }
+.bezel {
+  background: linear-gradient(180deg, #2b2b38, #17171f 60%, #101017);
+  border: 1px solid #3a3a4a; border-radius: 18px;
+  padding: clamp(10px, 2.5vw, 18px);
+  box-shadow: 0 24px 70px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.screen {
+  position: relative; border-radius: 8px; overflow: hidden;
+  background: #000; border: 2px solid #05050a;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.9), 0 0 0 6px #0b0b10, 0 0 30px -6px var(--accent);
+}
+canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 15;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  background: #000;
+}
+.scan {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+  opacity: .5;
+}
+.glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(80% 60% at 30% 0%, rgba(255,255,255,.07), transparent 60%);
+}
+.deck {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 6px 0; font-size: 10px; letter-spacing: .12em; color: #6f6f86;
+}
+.power { display: inline-flex; align-items: center; gap: 6px; }
+.power i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: led 3s ease-in-out infinite; }
+.brand { color: var(--accent); font-weight: 700; letter-spacing: .18em; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model { white-space: nowrap; }
+.help { margin: 10px 0 0; text-align: center; font-size: 11px; color: var(--dim); letter-spacing: .04em; }
+@keyframes led { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+#pad { position: fixed; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; align-items: flex-end; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); pointer-events: none; }
+#pad button { pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; border: 0; color: #cfcfe0; background: #1c1c26; box-shadow: 0 3px 0 #0a0a10, inset 0 1px 0 #33334a; }
+#pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 #0a0a10, inset 0 2px 6px #000; background: #26263a; }
+.dpad { position: relative; width: 132px; height: 132px; }
+.dpad button { position: absolute; width: 44px; height: 44px; border-radius: 8px; }
+.dpad button::after { content: ""; position: absolute; inset: 14px; background: #6a6a86; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.dpad [data-key="up"] { left: 44px; top: 0; }
+.dpad [data-key="down"] { left: 44px; bottom: 0; }
+.dpad [data-key="left"] { left: 0; top: 44px; }
+.dpad [data-key="right"] { right: 0; top: 44px; }
+.ab { display: flex; gap: 14px; align-items: flex-end; padding-bottom: 6px; }
+.ab button { width: 62px; height: 62px; border-radius: 50%; font: 700 16px ui-monospace, monospace; letter-spacing: .05em; }
+.btn-a { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #20202c), color-mix(in srgb, var(--accent) 40%, #14141c)) !important; color: #0b0b10 !important; }
+.start { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom)); padding: 8px 18px; border-radius: 99px; font: 700 10px ui-monospace, monospace; letter-spacing: .14em; }
+@media (hover: none), (max-width: 760px) { #pad { display: flex; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
